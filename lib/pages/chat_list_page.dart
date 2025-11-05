@@ -35,8 +35,11 @@ class ChatListPage extends ConsumerWidget {
               final user = chat.user;
               return ListTile(
                 leading: CircleAvatar(
-                  backgroundImage: user.photoUrl != null ? NetworkImage(user.photoUrl!) : null,
-                  child: user.photoUrl == null ? const Icon(Icons.person) : null,
+                  backgroundImage: user.photoUrl != null
+                      ? NetworkImage(user.photoUrl!)
+                      : null,
+                  child:
+                      user.photoUrl == null ? const Icon(Icons.person) : null,
                 ),
                 title: Text(user.name ?? 'Unknown User'),
                 subtitle: Text(chat.lastMessage),

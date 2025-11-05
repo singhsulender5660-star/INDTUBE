@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:myapp/models/chat_message.dart';
+import 'package:myapp/models/message.dart';
 import 'package:myapp/providers.dart';
+import 'package:myapp/services/firestore_service.dart';
 
 class ConversationPage extends ConsumerStatefulWidget {
   final String receiverId;
@@ -24,14 +25,11 @@ class _ConversationPageState extends ConsumerState<ConversationPage> {
     final user = ref.read(firebaseAuthProvider).currentUser;
     if (user == null || _messageController.text.isEmpty) return;
 
-    final message = ChatMessage(
-      senderId: user.uid,
-      receiverId: widget.receiverId,
-      message: _messageController.text,
-      timestamp: DateTime.now(),
-    );
-
-    ref.read(firestoreServiceProvider).sendMessage(message);
+    ref.read(firestoreServiceProvider).sendMessage(
+          user.uid,
+          widget.receiverId,
+          _messageController.text,
+        );
     _messageController.clear();
   }
 
@@ -39,7 +37,7 @@ class _ConversationPageState extends ConsumerState<ConversationPage> {
   Widget build(BuildContext context) {
     final user = ref.watch(firebaseAuthProvider).currentUser;
     final messagesStream = ref.watch(
-      conversationProvider((user?.uid ?? '', widget.receiverId)),
+      messagesProvider((user?.uid ?? '', widget.receiverId)),
     );
 
     return Scaffold(
@@ -69,7 +67,7 @@ class _ConversationPageState extends ConsumerState<ConversationPage> {
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Text(
-                          message.message,
+                          message.text,
                           style: TextStyle(
                             color: isMe ? Colors.white : Colors.black,
                           ),
@@ -108,9 +106,9 @@ class _ConversationPageState extends ConsumerState<ConversationPage> {
   }
 }
 
-final conversationProvider = StreamProvider.autoDispose
-    .family<List<ChatMessage>, (String, String)>((ref, userIds) {
+final messagesProvider = StreamProvider.autoDispose
+    .family<List<Message>, (String, String)>((ref, userIds) {
   return ref
       .watch(firestoreServiceProvider)
-      .getConversation(userIds.$1, userIds.$2);
+      .getMessages(userIds.$1, userIds.$2);
 });

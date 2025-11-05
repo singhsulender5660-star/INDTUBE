@@ -41,6 +41,8 @@ class _VideoUploadPageState extends ConsumerState<VideoUploadPage> {
         _videoPlayerController = VideoPlayerController.file(_videoFile!)
           ..initialize().then((_) {
             setState(() {});
+            _videoPlayerController?.play();
+            _videoPlayerController?.setLooping(true);
           });
       });
     }
@@ -49,7 +51,8 @@ class _VideoUploadPageState extends ConsumerState<VideoUploadPage> {
   Future<void> _uploadVideo() async {
     if (_videoFile == null || _titleController.text.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please select a video and enter a title.')),
+        const SnackBar(
+            content: Text('Please select a video and enter a title.')),
       );
       return;
     }
@@ -98,11 +101,12 @@ class _VideoUploadPageState extends ConsumerState<VideoUploadPage> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Upload Video'),
+        title: Text('Upload Video', style: theme.textTheme.headlineMedium),
         leading: IconButton(
-          icon: const Icon(Icons.close),
+          icon: const Icon(Icons.close_rounded),
           onPressed: () => Navigator.of(context).pop(),
         ),
       ),
@@ -113,36 +117,47 @@ class _VideoUploadPageState extends ConsumerState<VideoUploadPage> {
           children: [
             GestureDetector(
               onTap: _pickVideo,
-              child: _videoPlayerController != null && _videoPlayerController!.value.isInitialized
+              child: _videoPlayerController != null &&
+                      _videoPlayerController!.value.isInitialized
                   ? AspectRatio(
                       aspectRatio: _videoPlayerController!.value.aspectRatio,
                       child: VideoPlayer(_videoPlayerController!),
                     )
                   : Container(
                       height: 200,
-                      color: Colors.grey[300],
-                      child: const Center(
-                        child: Icon(Icons.videocam, size: 50, color: Colors.white),
+                      decoration: BoxDecoration(
+                        color: theme.cardColor,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: theme.dividerColor),
+                      ),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(Icons.video_call_rounded, size: 60, color: theme.colorScheme.primary),
+                          const SizedBox(height: 16),
+                          Text('Tap to select a video', style: theme.textTheme.titleMedium),
+                        ],
                       ),
                     ),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 24),
             TextField(
               controller: _titleController,
               decoration: const InputDecoration(labelText: 'Title'),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 16),
             TextField(
               controller: _descriptionController,
               decoration: const InputDecoration(labelText: 'Description'),
+              maxLines: 3,
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 16),
             DropdownButtonFormField<String>(
               value: _videoType,
               items: ['short', 'long'].map((String value) {
                 return DropdownMenuItem<String>(
                   value: value,
-                  child: Text(value),
+                  child: Text(value.toUpperCase(), style: theme.textTheme.bodyLarge),
                 );
               }).toList(),
               onChanged: (newValue) {
@@ -152,16 +167,13 @@ class _VideoUploadPageState extends ConsumerState<VideoUploadPage> {
               },
               decoration: const InputDecoration(labelText: 'Video Type'),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 24),
             _isLoading
                 ? const Center(child: CircularProgressIndicator())
                 : ElevatedButton.icon(
                     onPressed: _uploadVideo,
-                    icon: const Icon(Icons.upload),
-                    label: const Text('Upload'),
-                    style: ElevatedButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                    ),
+                    icon: const Icon(Icons.cloud_upload_rounded),
+                    label: const Text('Upload Video'),
                   ),
           ],
         ),

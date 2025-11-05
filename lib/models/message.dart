@@ -6,7 +6,11 @@ class Message {
   final String text;
   final Timestamp timestamp;
 
-  Message({required this.senderId, required this.receiverId, required this.text, required this.timestamp});
+  Message(
+      {required this.senderId,
+      required this.receiverId,
+      required this.text,
+      required this.timestamp});
 
   factory Message.fromDocument(DocumentSnapshot doc) {
     return Message(

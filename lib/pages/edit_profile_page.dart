@@ -1,34 +1,34 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:myapp/models/user_profile.dart';
 import 'package:myapp/providers.dart';
+import 'dart:io';
 
 class EditProfilePage extends ConsumerStatefulWidget {
-  final UserProfile profile;
-
-  const EditProfilePage({super.key, required this.profile});
+  const EditProfilePage({super.key});
 
   @override
   ConsumerState<EditProfilePage> createState() => _EditProfilePageState();
 }
 
 class _EditProfilePageState extends ConsumerState<EditProfilePage> {
-  late final TextEditingController _bioController;
+  final _nameController = TextEditingController();
+  final _bioController = TextEditingController();
   File? _image;
 
   @override
   void initState() {
     super.initState();
-    _bioController = TextEditingController(text: widget.profile.bio);
+    final userProfile = ref.read(userProfileProvider(ref.read(authServiceProvider).currentUser!.uid));
+    userProfile.whenData((profile) {
+      _nameController.text = profile.name ?? '';
+      _bioController.text = profile.bio ?? '';
+    });
   }
 
   Future<void> _pickImage() async {
-    final picker = ImagePicker();
-    final pickedFile = await picker.pickImage(source: ImageSource.gallery);
-
+    final pickedFile = await ImagePicker().pickImage(source: ImageSource.gallery);
     if (pickedFile != null) {
       setState(() {
         _image = File(pickedFile.path);
@@ -36,63 +36,58 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
     }
   }
 
-  Future<void> _saveProfile() async {
-    final user = ref.read(firebaseAuthProvider).currentUser;
-    if (user == null) return;
-
-    String? profilePictureUrl = widget.profile.profilePictureUrl;
-
-    if (_image != null) {
-      profilePictureUrl = await ref
-          .read(storageServiceProvider)
-          .uploadProfilePicture(user.uid, _image!);
-    }
-
-    final updatedProfile = widget.profile.copyWith(
-      bio: _bioController.text,
-      profilePictureUrl: profilePictureUrl,
-    );
-
-    await ref.read(firestoreServiceProvider).updateUserProfile(updatedProfile);
-
-    Navigator.pop(context);
-  }
-
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final user = ref.watch(authServiceProvider).currentUser!;
+
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Edit Profile'),
+        title: Text('Edit Profile', style: theme.textTheme.headlineMedium),
         actions: [
           IconButton(
-            icon: const Icon(Icons.save),
-            onPressed: _saveProfile,
+            icon: const Icon(Icons.check),
+            onPressed: () async {
+              await ref.read(firestoreServiceProvider).updateUserProfile(
+                    user.uid,
+                    UserProfile(
+                      uid: user.uid,
+                      name: _nameController.text,
+                      bio: _bioController.text,
+                      photoUrl: ref.read(userProfileProvider(user.uid)).value?.photoUrl,
+                      followers: ref.read(userProfileProvider(user.uid)).value?.followers ?? [],
+                      following: ref.read(userProfileProvider(user.uid)).value?.following ?? [],
+                    ),
+                    _image,
+                  );
+              Navigator.pop(context);
+            },
           ),
         ],
       ),
-      body: Padding(
+      body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
             GestureDetector(
               onTap: _pickImage,
               child: CircleAvatar(
-                radius: 50,
-                backgroundImage: _image != null
-                    ? FileImage(_image!)
-                    : (widget.profile.profilePictureUrl != null
-                        ? NetworkImage(widget.profile.profilePictureUrl!)
-                        : const AssetImage('assets/default_profile.png')) as ImageProvider,
-                child: const Icon(Icons.camera_alt, color: Colors.white70),
+                radius: 60,
+                backgroundImage: _image != null ? FileImage(_image!) : null,
+                child: _image == null
+                    ? const Icon(Icons.camera_alt, size: 50)
+                    : null,
               ),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 24),
+            TextField(
+              controller: _nameController,
+              decoration: const InputDecoration(labelText: 'Name'),
+            ),
+            const SizedBox(height: 16),
             TextField(
               controller: _bioController,
-              decoration: const InputDecoration(
-                labelText: 'Bio',
-                border: OutlineInputBorder(),
-              ),
+              decoration: const InputDecoration(labelText: 'Bio'),
               maxLines: 3,
             ),
           ],

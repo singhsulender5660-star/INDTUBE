@@ -1,9 +1,14 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:myapp/models/comment.dart';
 import 'package:myapp/models/user_profile.dart';
 
-class CommentWithUser {
-  final Comment comment;
-  final UserProfile user;
+part 'comment_with_user.freezed.dart';
 
-  CommentWithUser({required this.comment, required this.user});
+@freezed
+class CommentWithUser with _$CommentWithUser {
+  const factory CommentWithUser({
+    required Comment comment,
+    required UserProfile user,
+    @Default([]) List<CommentWithUser> replies,
+  }) = _CommentWithUser;
 }

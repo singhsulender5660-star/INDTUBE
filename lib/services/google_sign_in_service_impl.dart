@@ -12,7 +12,8 @@ class GoogleSignInServiceImpl implements GoogleSignInService {
       if (googleUser == null) {
         return null; // The user canceled the sign-in
       }
-      final GoogleSignInAuthentication googleAuth = await googleUser.authentication;
+      final GoogleSignInAuthentication googleAuth =
+          await googleUser.authentication;
       return GoogleAuthProvider.credential(
         accessToken: googleAuth.accessToken,
         idToken: googleAuth.idToken,

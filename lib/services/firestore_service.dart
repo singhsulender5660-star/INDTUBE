@@ -11,12 +11,6 @@ final firestoreServiceProvider = Provider((ref) => FirestoreService());
 class FirestoreService {
   final FirebaseFirestore _db = FirebaseFirestore.instance;
 
-  // Get all users
-  Stream<List<UserProfile>> getUsers() {
-    return _db.collection('users').snapshots().map((snapshot) =>
-        snapshot.docs.map((doc) => UserProfile.fromJson(doc.data())).toList());
-  }
-
   // Get a specific user
   Stream<UserProfile> getUser(String userId) {
     return _db
@@ -27,8 +21,8 @@ class FirestoreService {
   }
 
   // Update a user profile
-  Future<void> updateUser(UserProfile user) {
-    return _db.collection('users').doc(user.uid).update(user.toJson());
+  Future<void> updateUserProfile(String userId, Map<String, dynamic> data) {
+    return _db.collection('users').doc(userId).update(data);
   }
 
   // Get videos with optional search query and video type
@@ -47,8 +41,9 @@ class FirestoreService {
       query = query.where('videoType', isEqualTo: videoType);
     }
 
-    return query.snapshots().map((snapshot) =>
-        snapshot.docs.map((doc) => Video.fromJson(doc.data() as Map<String, dynamic>)).toList());
+    return query.snapshots().map((snapshot) => snapshot.docs
+        .map((doc) => Video.fromJson(doc.data() as Map<String, dynamic>))
+        .toList());
   }
 
   // Add a new video
@@ -60,11 +55,8 @@ class FirestoreService {
 
   // Get a single video
   Stream<Video> getVideo(String videoId) {
-    return _db
-        .collection('videos')
-        .doc(videoId)
-        .snapshots()
-        .map((snapshot) => Video.fromJson(snapshot.data() as Map<String, dynamic>));
+    return _db.collection('videos').doc(videoId).snapshots().map(
+        (snapshot) => Video.fromJson(snapshot.data() as Map<String, dynamic>));
   }
 
   // Toggle a like on a video
@@ -83,7 +75,7 @@ class FirestoreService {
 
       if (newLikedBy.contains(userId)) {
         newLikedBy.remove(userId);
-        newLikes- -;
+        newLikes--;
       } else {
         newLikedBy.add(userId);
         newLikes++;
@@ -93,8 +85,41 @@ class FirestoreService {
     });
   }
 
+  // Follow/Unfollow a user
+  Future<void> toggleFollow(String userId, String followId) {
+    final userRef = _db.collection('users').doc(userId);
+    final followRef = _db.collection('users').doc(followId);
+
+    return _db.runTransaction((transaction) async {
+      final userSnapshot = await transaction.get(userRef);
+      final followSnapshot = await transaction.get(followRef);
+
+      if (!userSnapshot.exists || !followSnapshot.exists) {
+        throw Exception("User does not exist!");
+      }
+
+      final userProfile = UserProfile.fromJson(userSnapshot.data()!);
+      final followProfile = UserProfile.fromJson(followSnapshot.data()!);
+
+      final newFollowing = List<String>.from(userProfile.following);
+      final newFollowers = List<String>.from(followProfile.followers);
+
+      if (newFollowing.contains(followId)) {
+        newFollowing.remove(followId);
+        newFollowers.remove(userId);
+      } else {
+        newFollowing.add(followId);
+        newFollowers.add(userId);
+      }
+
+      transaction.update(userRef, {'following': newFollowing});
+      transaction.update(followRef, {'followers': newFollowers});
+    });
+  }
+
   // Send a message
-  Future<void> sendMessage(String senderId, String receiverId, String text) async {
+  Future<void> sendMessage(
+      String senderId, String receiverId, String text) async {
     final timestamp = Timestamp.now();
     final message = Message(
       senderId: senderId,
@@ -145,7 +170,8 @@ class FirestoreService {
         .asyncMap((snapshot) async {
       final chatFutures = snapshot.docs.map((chatDoc) async {
         final List<String> userIds = List<String>.from(chatDoc.data()['users']);
-        final otherUserId = userIds.firstWhere((id) => id != userId, orElse: () => '');
+        final otherUserId =
+            userIds.firstWhere((id) => id != userId, orElse: () => '');
 
         if (otherUserId.isEmpty) {
           return null;
@@ -166,10 +192,12 @@ class FirestoreService {
             .get();
 
         String lastMessageText = 'No messages yet';
-        DateTime lastMessageTimestamp = (chatDoc.data()['lastActivity'] as Timestamp).toDate();
+        DateTime lastMessageTimestamp =
+            (chatDoc.data()['lastActivity'] as Timestamp).toDate();
 
         if (lastMessageSnapshot.docs.isNotEmpty) {
-          final lastMessage = Message.fromDocument(lastMessageSnapshot.docs.first);
+          final lastMessage =
+              Message.fromDocument(lastMessageSnapshot.docs.first);
           lastMessageText = lastMessage.text;
           lastMessageTimestamp = lastMessage.timestamp.toDate();
         }
@@ -188,15 +216,28 @@ class FirestoreService {
 
   // Get comments for a video
   Stream<List<Comment>> getComments(String videoId) {
-    return _db
-        .collection('videos')
-        .doc(videoId)
-        .collection('comments')
-        .orderBy('timestamp', descending: true)
-        .snapshots()
-        .map((snapshot) => snapshot.docs
-            .map((doc) => Comment.fromJson(doc.data()))
-            .toList());
+  return _db
+      .collection('videos')
+      .doc(videoId)
+      .collection('comments')
+      .orderBy('timestamp', descending: true)
+      .snapshots()
+      .map((snapshot) {
+    final comments = <Comment>[];
+    final replies = <Comment>[];
+    for (final doc in snapshot.docs) {
+      final comment = Comment.fromJson(doc.data());
+      if (comment.parentCommentId != null) {
+        replies.add(comment);
+      } else {
+        comments.add(comment);
+      }
+    }
+    for (final comment in comments) {
+      comment.copyWith(replies: replies.where((reply) => reply.parentCommentId == comment.id).toList());
+    }
+    return comments;
+  });
   }
 
   // Add a comment to a video
@@ -207,5 +248,25 @@ class FirestoreService {
         .collection('comments')
         .doc(comment.id)
         .set(comment.toJson());
+  }
+
+  // Update a comment
+  Future<void> updateComment(Comment comment) {
+    return _db
+        .collection('videos')
+        .doc(comment.videoId)
+        .collection('comments')
+        .doc(comment.id)
+        .update(comment.toJson());
+  }
+
+  // Delete a comment
+  Future<void> deleteComment(Comment comment) {
+    return _db
+        .collection('videos')
+        .doc(comment.videoId)
+        .collection('comments')
+        .doc(comment.id)
+        .delete();
   }
 }

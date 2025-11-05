@@ -1,1 +1,19 @@
-import \'package:freezed_annotation/freezed_annotation.dart\';\n\npart \'user_profile.freezed.dart\';\npart \'user_profile.g.dart\';\n\n@freezed\nclass UserProfile with _\$UserProfile {\n  const factory UserProfile({\n    required String uid,\n    String? bio,\n    String? profilePictureUrl,\n  }) = _UserProfile;\n\n  factory UserProfile.fromJson(Map<String, dynamic> json) =>\n      _\$UserProfileFromJson(json);\n}\n
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'user_profile.freezed.dart';
+part 'user_profile.g.dart';
+
+@freezed
+class UserProfile with _$UserProfile {
+  const factory UserProfile({
+    required String uid,
+    String? name,
+    String? bio,
+    String? photoUrl,
+    @Default([]) List<String> followers,
+    @Default([]) List<String> following,
+  }) = _UserProfile;
+
+  factory UserProfile.fromJson(Map<String, dynamic> json) =>
+      _$UserProfileFromJson(json);
+}

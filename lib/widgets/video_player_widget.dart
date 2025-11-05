@@ -11,7 +11,8 @@ class VideoPlayerWidget extends ConsumerStatefulWidget {
   final String videoUrl;
   final Video video;
 
-  const VideoPlayerWidget({super.key, required this.videoUrl, required this.video});
+  const VideoPlayerWidget(
+      {super.key, required this.videoUrl, required this.video});
 
   @override
   _VideoPlayerWidgetState createState() => _VideoPlayerWidgetState();
@@ -45,7 +46,8 @@ class _VideoPlayerWidgetState extends ConsumerState<VideoPlayerWidget> {
     if (user == null) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('You must be logged in to like videos.')),
+          const SnackBar(
+              content: Text('You must be logged in to like videos.')),
         );
       }
       return;
@@ -133,7 +135,8 @@ class _VideoPlayerWidgetState extends ConsumerState<VideoPlayerWidget> {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => ProfilePage(userId: video.uid),
+                              builder: (context) =>
+                                  ProfilePage(userId: video.uid),
                             ),
                           );
                         },
@@ -161,7 +164,8 @@ class _VideoPlayerWidgetState extends ConsumerState<VideoPlayerWidget> {
                         ),
                         Text(
                           video.likes.toString(),
-                          style: const TextStyle(color: Colors.white, fontSize: 16),
+                          style: const TextStyle(
+                              color: Colors.white, fontSize: 16),
                         ),
                         const SizedBox(height: 20),
                         IconButton(
@@ -184,14 +188,17 @@ class _VideoPlayerWidgetState extends ConsumerState<VideoPlayerWidget> {
             );
           },
           loading: () => const SizedBox(),
-          error: (e, s) => Center(child: Text('Error: $e', style: const TextStyle(color: Colors.red))),
+          error: (e, s) => Center(
+              child:
+                  Text('Error: $e', style: const TextStyle(color: Colors.red))),
         ),
       ],
     );
   }
 }
 
-final videoStreamProvider = StreamProvider.autoDispose.family<Video, String>((ref, videoId) {
+final videoStreamProvider =
+    StreamProvider.autoDispose.family<Video, String>((ref, videoId) {
   final firestoreService = ref.watch(firestoreServiceProvider);
   return firestoreService.getVideo(videoId);
 });

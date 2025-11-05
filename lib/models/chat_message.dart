@@ -1,4 +1,3 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'chat_message.freezed.dart';
@@ -11,6 +10,7 @@ class ChatMessage with _$ChatMessage {
     required String receiverId,
     required String message,
     required DateTime timestamp,
+    String? photoUrl,
   }) = _ChatMessage;
 
   factory ChatMessage.fromJson(Map<String, dynamic> json) =>

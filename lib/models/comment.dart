@@ -1,37 +1,22 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:myapp/utils/timestamp_converter.dart';
 
-class Comment {
-  final String id;
-  final String uid;
-  final String videoId;
-  final String text;
-  final Timestamp timestamp;
+part 'comment.freezed.dart';
+part 'comment.g.dart';
 
-  Comment({
-    required this.id,
-    required this.uid,
-    required this.videoId,
-    required this.text,
-    required this.timestamp,
-  });
+@freezed
+class Comment with _$Comment {
+  const factory Comment({
+    required String id,
+    required String uid,
+    required String videoId,
+    required String text,
+    @TimestampConverter() required Timestamp timestamp,
+    String? parentCommentId,
+    @Default([]) List<Comment> replies,
+  }) = _Comment;
 
-  factory Comment.fromJson(Map<String, dynamic> json) {
-    return Comment(
-      id: json['id'] as String,
-      uid: json['uid'] as String,
-      videoId: json['videoId'] as String,
-      text: json['text'] as String,
-      timestamp: json['timestamp'] as Timestamp,
-    );
-  }
-
-  Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'uid': uid,
-      'videoId': videoId,
-      'text': text,
-      'timestamp': timestamp,
-    };
-  }
+  factory Comment.fromJson(Map<String, dynamic> json) =>
+      _$CommentFromJson(json);
 }
