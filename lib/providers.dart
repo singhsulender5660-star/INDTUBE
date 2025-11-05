@@ -5,6 +5,7 @@ import 'package:myapp/models/user_profile.dart';
 import 'package:myapp/services/auth_service.dart';
 import 'package:myapp/services/comments_service.dart';
 import 'package:myapp/services/firestore_service.dart';
+import 'package:myapp/services/follow_service.dart';
 import 'package:myapp/services/storage_service.dart';
 
 final firebaseAuthProvider =
@@ -24,6 +25,8 @@ final firestoreServiceProvider =
 
 final commentsServiceProvider = Provider<CommentsService>(
     (ref) => CommentsService(ref.watch(firestoreServiceProvider)));
+
+final followServiceProvider = Provider<FollowService>((ref) => FollowService());
 
 // Provider to get user info
 final userProfileProvider =

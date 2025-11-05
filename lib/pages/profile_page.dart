@@ -18,6 +18,12 @@ final userVideosProvider =
       .map((videos) => videos.where((video) => video.uid == userId).toList());
 });
 
+final isFollowingProvider = StateProvider.family<bool, String>((ref, userId) {
+  final userProfile = ref.watch(userProfileProvider(userId));
+  final currentUserId = ref.watch(authStateChangesProvider).asData?.value?.uid;
+  return userProfile.asData?.value.followers.contains(currentUserId) ?? false;
+});
+
 class ProfilePage extends ConsumerWidget {
   final String userId;
   const ProfilePage({super.key, required this.userId});
@@ -157,8 +163,8 @@ class ProfileHeader extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
-    final firestoreService = ref.read(firestoreServiceProvider);
-    final isFollowing = user.followers.contains(currentUserId);
+    final followService = ref.read(followServiceProvider);
+    final isFollowing = ref.watch(isFollowingProvider(user.uid));
 
     return Card(
       margin: const EdgeInsets.all(16.0),
@@ -200,7 +206,11 @@ class ProfileHeader extends ConsumerWidget {
               Padding(
                 padding: const EdgeInsets.only(top: 16.0),
                 child: ElevatedButton.icon(
-                  onPressed: () => firestoreService.toggleFollow(currentUserId!, user.uid),
+                  onPressed: () async {
+                    await followService.toggleFollow(currentUserId!, user.uid);
+                    ref.refresh(isFollowingProvider(user.uid));
+                    ref.refresh(userProfileProvider(user.uid));
+                  },
                   icon: Icon(isFollowing ? Icons.check : Icons.add),
                   label: Text(isFollowing ? 'Following' : 'Follow'),
                   style: ElevatedButton.styleFrom(
