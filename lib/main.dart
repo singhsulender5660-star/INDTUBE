@@ -2,9 +2,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:myapp/firebase_options.dart';
-import 'package:myapp/pages/main_screen.dart';
-import 'package:myapp/pages/login_page.dart';
-import 'package:myapp/providers.dart';
+import 'package:myapp/pages/home_page.dart';
 import 'package:myapp/theme.dart';
 import 'package:provider/provider.dart' as p;
 
@@ -35,7 +33,7 @@ class MyApp extends StatelessWidget {
           theme: lightTheme,
           darkTheme: darkTheme,
           themeMode: themeProvider.themeMode,
-          home: const AuthWrapper(),
+          home: const HomePage(),
           builder: (context, child) {
             // Apply the global background decoration
             return Container(
@@ -45,31 +43,6 @@ class MyApp extends StatelessWidget {
           },
         );
       },
-    );
-  }
-}
-
-class AuthWrapper extends ConsumerWidget {
-  const AuthWrapper({super.key});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final authState = ref.watch(authStateChangesProvider);
-
-    return authState.when(
-      data: (user) => user != null ? const MainScreen() : const LoginPage(),
-      loading: () => const Scaffold(
-        backgroundColor: Colors.transparent,
-        body: Center(
-          child: CircularProgressIndicator(),
-        ),
-      ),
-      error: (error, stackTrace) => Scaffold(
-        backgroundColor: Colors.transparent,
-        body: Center(
-          child: Text('Error: $error'),
-        ),
-      ),
     );
   }
 }

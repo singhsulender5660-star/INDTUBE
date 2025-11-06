@@ -153,7 +153,7 @@ class _VideoUploadPageState extends ConsumerState<VideoUploadPage> {
             ),
             const SizedBox(height: 16),
             DropdownButtonFormField<String>(
-              value: _videoType,
+              initialValue: _videoType,
               items: ['short', 'long'].map((String value) {
                 return DropdownMenuItem<String>(
                   value: value,

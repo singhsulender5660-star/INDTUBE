@@ -39,7 +39,7 @@ class LoginPage extends ConsumerWidget {
                 'Sign in to continue your journey',
                 textAlign: TextAlign.center,
                 style: theme.textTheme.titleMedium?.copyWith(
-                    color: theme.colorScheme.onBackground.withOpacity(0.7)),
+                    color: theme.colorScheme.onSurface.withOpacity(0.7)),
               ),
               const SizedBox(height: 48),
               Semantics(

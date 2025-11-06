@@ -1,160 +1,123 @@
-
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 
-// --- Theme Provider ---
-class ThemeProvider with ChangeNotifier {
-  ThemeMode _themeMode = ThemeMode.system;
+const Color primarySeedColor = Colors.deepPurple;
 
-  ThemeMode get themeMode => _themeMode;
-
-  void toggleTheme() {
-    _themeMode = _themeMode == ThemeMode.light ? ThemeMode.dark : ThemeMode.light;
-    notifyListeners();
-  }
-
-  void setSystemTheme() {
-    _themeMode = ThemeMode.system;
-    notifyListeners();
-  }
-}
-
-// --- App Theme ---
-
-// 1. Color Palette (Vibrant and Energetic)
-const Color _primarySeedColor = Color(0xFFE91E63); // A bold pink for energy
-const Color _secondaryColor = Color(0xFFFFC107); // Amber for a playful contrast
-
-// 2. Typography (Expressive and Hierarchical)
-final TextTheme _appTextTheme = TextTheme(
-  displayLarge: GoogleFonts.russoOne(
-      fontSize: 57, fontWeight: FontWeight.bold, letterSpacing: -1.5),
-  headlineMedium: GoogleFonts.oswald(
-      fontSize: 34, fontWeight: FontWeight.w500, letterSpacing: 0.25),
-  titleLarge: GoogleFonts.montserrat(
-      fontSize: 24, fontWeight: FontWeight.bold, letterSpacing: 0.15),
-  bodyLarge: GoogleFonts.lato(fontSize: 16, fontWeight: FontWeight.normal),
-  bodyMedium: GoogleFonts.lato(fontSize: 14, fontWeight: FontWeight.normal),
-  labelLarge: GoogleFonts.montserrat(
-      fontSize: 14, fontWeight: FontWeight.w600, letterSpacing: 1.25),
-);
-
-// 3. Main Background Decoration (with Texture)
-final BoxDecoration appBackgroundDecoration = BoxDecoration(
-  image: DecorationImage(
-    image: const AssetImage('assets/images/noise_texture.png'),
-    fit: BoxFit.cover,
-    opacity: 0.03, // Subtle texture
-  ),
-);
-
-// 4. Light Theme
+// A light and airy theme
 final ThemeData lightTheme = ThemeData(
   useMaterial3: true,
   brightness: Brightness.light,
   colorScheme: ColorScheme.fromSeed(
-    seedColor: _primarySeedColor,
-    secondary: _secondaryColor,
+    seedColor: primarySeedColor,
     brightness: Brightness.light,
+    primary: primarySeedColor,
+    secondary: Colors.amber,
+    surface: Colors.grey[50], // Lighter background
+    background: Colors.white,
   ),
-  textTheme: _appTextTheme,
+  textTheme: GoogleFonts.poppinsTextTheme(
+    const TextTheme(
+      displayLarge: TextStyle(fontSize: 57, fontWeight: FontWeight.bold),
+      titleLarge: TextStyle(fontSize: 22, fontWeight: FontWeight.w500),
+      bodyMedium: TextStyle(fontSize: 14),
+    ),
+  ),
   appBarTheme: AppBarTheme(
-    backgroundColor: _primarySeedColor,
-    foregroundColor: Colors.white,
-    titleTextStyle: _appTextTheme.titleLarge?.copyWith(color: Colors.white),
-    elevation: 4,
-    shadowColor: Colors.black.withOpacity(0.3),
+    backgroundColor: Colors.white,
+    foregroundColor: Colors.black87,
+    elevation: 0.5,
+    titleTextStyle: GoogleFonts.poppins(
+      fontSize: 20,
+      fontWeight: FontWeight.w600,
+      color: Colors.black87,
+    ),
   ),
   elevatedButtonTheme: ElevatedButtonThemeData(
     style: ElevatedButton.styleFrom(
       foregroundColor: Colors.white,
-      backgroundColor: _primarySeedColor,
+      backgroundColor: primarySeedColor,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
-      textStyle: _appTextTheme.labelLarge,
-      elevation: 5, // "Glow" effect
-      shadowColor: _primarySeedColor.withOpacity(0.5),
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+      textStyle: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w600),
     ),
   ),
-  cardTheme: CardTheme(
-    elevation: 8, // "Lifted" look
-    shadowColor: Colors.black.withOpacity(0.2),
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-    clipBehavior: Clip.antiAlias,
+  textButtonTheme: TextButtonThemeData(
+    style: TextButton.styleFrom(
+      foregroundColor: primarySeedColor,
+      textStyle: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w600),
+    ),
   ),
   inputDecorationTheme: InputDecorationTheme(
-    filled: true,
-    fillColor: Colors.grey.shade100.withOpacity(0.8),
-    border: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(12),
-      borderSide: BorderSide.none,
-    ),
+    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
     focusedBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(12),
-      borderSide: const BorderSide(color: _primarySeedColor, width: 2),
+      borderSide: const BorderSide(color: primarySeedColor, width: 2),
     ),
+    labelStyle: GoogleFonts.poppins(color: Colors.grey[700]),
   ),
-  bottomNavigationBarTheme: BottomNavigationBarThemeData(
-    backgroundColor: Colors.white,
-    selectedItemColor: _primarySeedColor,
-    unselectedItemColor: Colors.grey.shade500,
-    selectedLabelStyle: const TextStyle(fontWeight: FontWeight.bold),
-    type: BottomNavigationBarType.fixed,
-    elevation: 10,
+  cardTheme: CardTheme(
+    elevation: 1,
+    shadowColor: Colors.grey.withOpacity(0.1),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
   ),
 );
 
-// 5. Dark Theme
+// A deep and modern dark theme
 final ThemeData darkTheme = ThemeData(
   useMaterial3: true,
   brightness: Brightness.dark,
   colorScheme: ColorScheme.fromSeed(
-    seedColor: _primarySeedColor,
-    secondary: _secondaryColor,
+    seedColor: primarySeedColor,
     brightness: Brightness.dark,
+    primary: primarySeedColor.shade300,
+    secondary: Colors.amber.shade300,
+    surface: Colors.grey[850], // Darker surface
+    background: Colors.black, // Pure black background
   ),
-  textTheme: _appTextTheme,
+  textTheme: GoogleFonts.poppinsTextTheme(
+    TextTheme(
+      displayLarge: TextStyle(fontSize: 57, fontWeight: FontWeight.bold, color: Colors.white),
+      titleLarge: TextStyle(fontSize: 22, fontWeight: FontWeight.w500, color: Colors.white),
+      bodyMedium: TextStyle(fontSize: 14, color: Colors.white70),
+    ),
+  ),
   appBarTheme: AppBarTheme(
-    backgroundColor: Colors.grey[900],
+    backgroundColor: Colors.black,
     foregroundColor: Colors.white,
-    titleTextStyle: _appTextTheme.titleLarge?.copyWith(color: Colors.white),
+    elevation: 0,
+    titleTextStyle: GoogleFonts.poppins(
+      fontSize: 20,
+      fontWeight: FontWeight.w600,
+      color: Colors.white,
+    ),
   ),
   elevatedButtonTheme: ElevatedButtonThemeData(
     style: ElevatedButton.styleFrom(
       foregroundColor: Colors.black,
-      backgroundColor: _secondaryColor, // Use secondary for dark theme buttons
+      backgroundColor: primarySeedColor.shade200,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
-      textStyle: _appTextTheme.labelLarge,
-      elevation: 5,
-      shadowColor: _secondaryColor.withOpacity(0.5),
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+      textStyle: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w600),
     ),
   ),
-  cardTheme: CardTheme(
-    elevation: 10,
-    shadowColor: Colors.black.withOpacity(0.5),
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-    clipBehavior: Clip.antiAlias,
+  textButtonTheme: TextButtonThemeData(
+    style: TextButton.styleFrom(
+      foregroundColor: primarySeedColor.shade200,
+      textStyle: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w600),
+    ),
   ),
   inputDecorationTheme: InputDecorationTheme(
-    filled: true,
-    fillColor: Colors.grey.shade800.withOpacity(0.8),
-    border: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(12),
-      borderSide: BorderSide.none,
-    ),
+    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
     focusedBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(12),
-      borderSide: const BorderSide(color: _secondaryColor, width: 2),
+      borderSide: BorderSide(color: primarySeedColor.shade200, width: 2),
     ),
+    labelStyle: GoogleFonts.poppins(color: Colors.white70),
   ),
-  bottomNavigationBarTheme: BottomNavigationBarThemeData(
-    backgroundColor: Colors.grey[900],
-    selectedItemColor: _secondaryColor,
-    unselectedItemColor: Colors.grey.shade400,
-    selectedLabelStyle: const TextStyle(fontWeight: FontWeight.bold),
-    type: BottomNavigationBarType.fixed,
-    elevation: 10,
+  cardTheme: CardTheme(
+    elevation: 2,
+    color: Colors.grey[850],
+    shadowColor: Colors.black.withOpacity(0.4),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
   ),
 );

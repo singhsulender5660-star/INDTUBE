@@ -118,12 +118,12 @@ class CommentPage extends HookConsumerWidget {
               error: (error, stackTrace) => Center(
                 child: Semantics(
                   liveRegion: true,
-                  child: Column(
+                  child: const Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Icons.error_outline, color: Colors.red, size: 50),
-                      const SizedBox(height: 10),
-                      const Text('Could not load comments.'),
+                      Icon(Icons.error_outline, color: Colors.red, size: 50),
+                      SizedBox(height: 10),
+                      Text('Could not load comments.'),
                     ],
                   ),
                 ),

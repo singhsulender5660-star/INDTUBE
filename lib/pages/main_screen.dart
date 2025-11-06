@@ -1,36 +1,22 @@
-import 'package:flutter/material.dart';
-import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:myapp/pages/chat_list_page.dart';
-import 'package:myapp/pages/profile_page.dart';
-import 'package:myapp/pages/reels_page.dart';
-import 'package:myapp/pages/video_upload_page.dart';
-import 'package:myapp/pages/explore_page.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/material.dart';
+import 'package:myapp/pages/for_you_page.dart';
+import 'package:myapp/pages/profile_page.dart';
 
-class MainScreen extends ConsumerStatefulWidget {
+class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
 
   @override
-  ConsumerState<MainScreen> createState() => _MainScreenState();
+  State<MainScreen> createState() => _MainScreenState();
 }
 
-class _MainScreenState extends ConsumerState<MainScreen> {
+class _MainScreenState extends State<MainScreen> {
   int _selectedIndex = 0;
 
-  late final List<Widget> _pages;
-
-  @override
-  void initState() {
-    super.initState();
-    final userId = FirebaseAuth.instance.currentUser!.uid;
-    _pages = <Widget>[
-      const ExplorePage(),
-      const VideoUploadPage(),
-      const ReelsPage(),
-      const ChatListPage(),
-      ProfilePage(userId: userId),
-    ];
-  }
+  static final List<Widget> _widgetOptions = <Widget>[
+    const ForYouPage(),
+    ProfilePage(userId: FirebaseAuth.instance.currentUser!.uid),
+  ];
 
   void _onItemTapped(int index) {
     setState(() {
@@ -41,24 +27,14 @@ class _MainScreenState extends ConsumerState<MainScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: _pages.elementAt(_selectedIndex),
+      body: Center(
+        child: _widgetOptions.elementAt(_selectedIndex),
+      ),
       bottomNavigationBar: BottomNavigationBar(
         items: const <BottomNavigationBarItem>[
           BottomNavigationBarItem(
-            icon: Icon(Icons.explore),
-            label: 'Explore',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.add_box),
-            label: 'Upload',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.movie),
-            label: 'Reels',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.chat),
-            label: 'Inbox',
+            icon: Icon(Icons.home),
+            label: 'For You',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.person),
@@ -66,10 +42,7 @@ class _MainScreenState extends ConsumerState<MainScreen> {
           ),
         ],
         currentIndex: _selectedIndex,
-        selectedItemColor: Colors.amber[800],
-        unselectedItemColor: Colors.grey,
         onTap: _onItemTapped,
-        type: BottomNavigationBarType.fixed,
       ),
     );
   }

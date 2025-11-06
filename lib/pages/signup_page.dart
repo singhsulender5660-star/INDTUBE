@@ -39,7 +39,7 @@ class SignUpPage extends ConsumerWidget {
                 'Start your journey with us today',
                 textAlign: TextAlign.center,
                 style: theme.textTheme.titleMedium
-                    ?.copyWith(color: theme.colorScheme.onBackground.withOpacity(0.7)),
+                    ?.copyWith(color: theme.colorScheme.onSurface.withOpacity(0.7)),
               ),
               const SizedBox(height: 48),
               Semantics(

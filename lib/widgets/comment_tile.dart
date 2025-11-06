@@ -13,7 +13,7 @@ class CommentTile extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final TextEditingController _replyController = TextEditingController();
+    final TextEditingController replyController = TextEditingController();
     final currentUser = ref.watch(authStateChangesProvider).asData?.value;
 
     return Padding(
@@ -57,7 +57,7 @@ class CommentTile extends HookConsumerWidget {
                             builder: (context) => AlertDialog(
                               title: const Text('Reply to comment'),
                               content: TextField(
-                                controller: _replyController,
+                                controller: replyController,
                                 decoration: const InputDecoration(
                                   hintText: 'Add a reply...',
                                 ),
@@ -69,13 +69,13 @@ class CommentTile extends HookConsumerWidget {
                                 ),
                                 TextButton(
                                   onPressed: () {
-                                    if (_replyController.text.isNotEmpty) {
+                                    if (replyController.text.isNotEmpty) {
                                       ref
                                           .read(commentsServiceProvider)
                                           .addComment(
                                             videoId: videoId,
                                             uid: currentUser.uid,
-                                            text: _replyController.text,
+                                            text: replyController.text,
                                             parentCommentId: comment.comment.id,
                                           );
                                       Navigator.pop(context);

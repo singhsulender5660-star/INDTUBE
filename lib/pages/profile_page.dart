@@ -147,7 +147,7 @@ class ProfilePage extends ConsumerWidget {
           const SizedBox(height: 20),
           Text('Something Went Wrong', style: theme.textTheme.headlineSmall?.copyWith(color: theme.colorScheme.error)),
           const SizedBox(height: 8),
-          Text('We couldn\'t load the profile. Please try again later.', textAlign: TextAlign.center),
+          const Text('We couldn\'t load the profile. Please try again later.', textAlign: TextAlign.center),
         ],
       ),
     );

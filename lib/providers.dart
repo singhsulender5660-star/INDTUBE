@@ -1,70 +1,53 @@
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:myapp/models/comment.dart';
 import 'package:myapp/models/comment_with_user.dart';
 import 'package:myapp/models/user_profile.dart';
 import 'package:myapp/services/auth_service.dart';
 import 'package:myapp/services/comments_service.dart';
-import 'package:myapp/services/firestore_service.dart';
-import 'package:myapp/services/follow_service.dart';
-import 'package:myapp/services/storage_service.dart';
-
-final firebaseAuthProvider =
-    Provider<FirebaseAuth>((ref) => FirebaseAuth.instance);
-
-final authStateChangesProvider = StreamProvider<User?>((ref) {
-  return ref.watch(firebaseAuthProvider).authStateChanges();
-});
+import 'package:myapp/services/feed_service.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:myapp/services/user_profile_service.dart';
 
 final authServiceProvider = Provider<AuthService>((ref) => AuthService());
 
-final storageServiceProvider =
-    Provider<StorageService>((ref) => StorageService());
+final firestoreServiceProvider = Provider<UserProfileService>(
+    (ref) => UserProfileService(FirebaseFirestore.instance));
 
-final firestoreServiceProvider =
-    Provider<FirestoreService>((ref) => FirestoreService());
-
-final commentsServiceProvider = Provider<CommentsService>(
-    (ref) => CommentsService(ref.watch(firestoreServiceProvider)));
-
-final followServiceProvider = Provider<FollowService>((ref) => FollowService());
-
-// Provider to get user info
-final userProfileProvider =
-    StreamProvider.family<UserProfile, String>((ref, userId) {
-  return ref.watch(firestoreServiceProvider).getUser(userId);
+final userProfileProvider = StreamProvider.family<UserProfile, String>((ref, uid) {
+  final firestoreService = ref.watch(firestoreServiceProvider);
+  return firestoreService.userProfileStream(uid);
 });
 
-final commentsWithUsersProvider =
-    StreamProvider.family<List<CommentWithUser>, String>((ref, videoId) {
-  final commentsStream =
-      ref.watch(commentsServiceProvider).getComments(videoId);
+final userProvider = StreamProvider.autoDispose<User?>((ref) {
+  return ref.watch(authServiceProvider).authStateChanges;
+});
 
+final commentsServiceProvider = Provider<CommentsService>((ref) => CommentsService());
+
+final commentsProvider = StreamProvider.family<List<Comment>, String>((ref, videoId) {
+  return ref.watch(commentsServiceProvider).getCommentsForVideo(videoId);
+});
+
+final commentWithUserProvider = StreamProvider.family<List<CommentWithUser>, String>((ref, videoId) {
+  final commentsStream = ref.watch(commentsProvider(videoId));
   return commentsStream.asyncMap((comments) async {
     final userFutures = comments.map((comment) {
-      return ref.watch(userProfileProvider(comment.uid).future);
+      return ref.watch(userProfileProvider(comment.uid).first);
     }).toList();
 
     final users = await Future.wait(userFutures);
-    final usersMap = {for (var user in users) user.uid: user};
-
-    final commentWithUserFutures = comments.map((comment) async {
-      final user = usersMap[comment.uid];
-      if (user == null) {
-        return null;
-      }
-
-      final replyFutures = comment.replies.map((reply) async {
-        final replyUser =
-            await ref.watch(userProfileProvider(reply.uid).future);
-        return CommentWithUser(comment: reply, user: replyUser);
-      }).toList();
-
-      final replies = await Future.wait(replyFutures);
-
-      return CommentWithUser(comment: comment, user: user, replies: replies);
-    }).toList();
-
-    final results = await Future.wait(commentWithUserFutures);
-    return results.where((c) => c != null).cast<CommentWithUser>().toList();
+    final commentsWithUsers = <CommentWithUser>[];
+    for (var i = 0; i < comments.length; i++) {
+      final comment = comments[i];
+      final user = users[i];
+      // A placeholder for replies, as we are not fetching them here.
+      final replies = <CommentWithUser>[]; 
+      commentsWithUsers.add(
+          CommentWithUser(comment: comment, user: user, replies: replies));
+    }
+    return commentsWithUsers;
   });
 });
+
+final feedServiceProvider = Provider((ref) => FeedService());
