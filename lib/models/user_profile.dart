@@ -7,9 +7,11 @@ part 'user_profile.g.dart';
 class UserProfile with _$UserProfile {
   const factory UserProfile({
     required String uid,
+    String? email,
     String? name,
-    String? bio,
     String? photoUrl,
+    String? username,
+    String? bio,
     @Default([]) List<String> followers,
     @Default([]) List<String> following,
   }) = _UserProfile;

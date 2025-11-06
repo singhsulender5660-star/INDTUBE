@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:myapp/models/video.dart';
 import 'package:myapp/providers.dart';
 import 'package:video_player/video_player.dart';
 
@@ -8,23 +9,26 @@ class ForYouPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final feedService = ref.watch(feedServiceProvider);
-    final feed = feedService.getFeed();
+    final videoFeed = ref.watch(videoFeedProvider);
 
-    return PageView.builder(
-      scrollDirection: Axis.vertical,
-      itemCount: feed.length,
-      itemBuilder: (context, index) {
-        final video = feed[index];
-        return VideoPlayerItem(videoUrl: video.videoUrl);
-      },
+    return videoFeed.when(
+      data: (videos) => PageView.builder(
+        scrollDirection: Axis.vertical,
+        itemCount: videos.length,
+        itemBuilder: (context, index) {
+          final video = videos[index];
+          return VideoPlayerItem(video: video);
+        },
+      ),
+      loading: () => const Center(child: CircularProgressIndicator()),
+      error: (error, stack) => Center(child: Text('Error: $error')),
     );
   }
 }
 
 class VideoPlayerItem extends StatefulWidget {
-  final String videoUrl;
-  const VideoPlayerItem({Key? key, required this.videoUrl}) : super(key: key);
+  final Video video;
+  const VideoPlayerItem({Key? key, required this.video}) : super(key: key);
 
   @override
   _VideoPlayerItemState createState() => _VideoPlayerItemState();
@@ -36,7 +40,7 @@ class _VideoPlayerItemState extends State<VideoPlayerItem> {
   @override
   void initState() {
     super.initState();
-    _controller = VideoPlayerController.network(widget.videoUrl)
+    _controller = VideoPlayerController.network(widget.video.videoUrl)
       ..initialize().then((_) {
         setState(() {});
         _controller.play();

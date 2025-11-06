@@ -8,18 +8,16 @@ part of 'chat_message.dart';
 
 _$ChatMessageImpl _$$ChatMessageImplFromJson(Map<String, dynamic> json) =>
     _$ChatMessageImpl(
-      senderId: json['senderId'] as String,
-      receiverId: json['receiverId'] as String,
-      message: json['message'] as String,
-      timestamp: DateTime.parse(json['timestamp'] as String),
-      photoUrl: json['photoUrl'] as String?,
+      id: json['id'] as String,
+      text: json['text'] as String,
+      createdAt: DateTime.parse(json['createdAt'] as String),
+      userId: json['userId'] as String,
     );
 
 Map<String, dynamic> _$$ChatMessageImplToJson(_$ChatMessageImpl instance) =>
     <String, dynamic>{
-      'senderId': instance.senderId,
-      'receiverId': instance.receiverId,
-      'message': instance.message,
-      'timestamp': instance.timestamp.toIso8601String(),
-      'photoUrl': instance.photoUrl,
+      'id': instance.id,
+      'text': instance.text,
+      'createdAt': instance.createdAt.toIso8601String(),
+      'userId': instance.userId,
     };

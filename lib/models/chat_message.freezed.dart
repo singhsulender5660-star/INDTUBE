@@ -20,11 +20,10 @@ ChatMessage _$ChatMessageFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$ChatMessage {
-  String get senderId => throw _privateConstructorUsedError;
-  String get receiverId => throw _privateConstructorUsedError;
-  String get message => throw _privateConstructorUsedError;
-  DateTime get timestamp => throw _privateConstructorUsedError;
-  String? get photoUrl => throw _privateConstructorUsedError;
+  String get id => throw _privateConstructorUsedError;
+  String get text => throw _privateConstructorUsedError;
+  DateTime get createdAt => throw _privateConstructorUsedError;
+  String get userId => throw _privateConstructorUsedError;
 
   /// Serializes this ChatMessage to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -42,12 +41,7 @@ abstract class $ChatMessageCopyWith<$Res> {
           ChatMessage value, $Res Function(ChatMessage) then) =
       _$ChatMessageCopyWithImpl<$Res, ChatMessage>;
   @useResult
-  $Res call(
-      {String senderId,
-      String receiverId,
-      String message,
-      DateTime timestamp,
-      String? photoUrl});
+  $Res call({String id, String text, DateTime createdAt, String userId});
 }
 
 /// @nodoc
@@ -65,33 +59,28 @@ class _$ChatMessageCopyWithImpl<$Res, $Val extends ChatMessage>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? senderId = null,
-    Object? receiverId = null,
-    Object? message = null,
-    Object? timestamp = null,
-    Object? photoUrl = freezed,
+    Object? id = null,
+    Object? text = null,
+    Object? createdAt = null,
+    Object? userId = null,
   }) {
     return _then(_value.copyWith(
-      senderId: null == senderId
-          ? _value.senderId
-          : senderId // ignore: cast_nullable_to_non_nullable
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
               as String,
-      receiverId: null == receiverId
-          ? _value.receiverId
-          : receiverId // ignore: cast_nullable_to_non_nullable
+      text: null == text
+          ? _value.text
+          : text // ignore: cast_nullable_to_non_nullable
               as String,
-      message: null == message
-          ? _value.message
-          : message // ignore: cast_nullable_to_non_nullable
-              as String,
-      timestamp: null == timestamp
-          ? _value.timestamp
-          : timestamp // ignore: cast_nullable_to_non_nullable
+      createdAt: null == createdAt
+          ? _value.createdAt
+          : createdAt // ignore: cast_nullable_to_non_nullable
               as DateTime,
-      photoUrl: freezed == photoUrl
-          ? _value.photoUrl
-          : photoUrl // ignore: cast_nullable_to_non_nullable
-              as String?,
+      userId: null == userId
+          ? _value.userId
+          : userId // ignore: cast_nullable_to_non_nullable
+              as String,
     ) as $Val);
   }
 }
@@ -104,12 +93,7 @@ abstract class _$$ChatMessageImplCopyWith<$Res>
       __$$ChatMessageImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call(
-      {String senderId,
-      String receiverId,
-      String message,
-      DateTime timestamp,
-      String? photoUrl});
+  $Res call({String id, String text, DateTime createdAt, String userId});
 }
 
 /// @nodoc
@@ -125,33 +109,28 @@ class __$$ChatMessageImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? senderId = null,
-    Object? receiverId = null,
-    Object? message = null,
-    Object? timestamp = null,
-    Object? photoUrl = freezed,
+    Object? id = null,
+    Object? text = null,
+    Object? createdAt = null,
+    Object? userId = null,
   }) {
     return _then(_$ChatMessageImpl(
-      senderId: null == senderId
-          ? _value.senderId
-          : senderId // ignore: cast_nullable_to_non_nullable
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
               as String,
-      receiverId: null == receiverId
-          ? _value.receiverId
-          : receiverId // ignore: cast_nullable_to_non_nullable
+      text: null == text
+          ? _value.text
+          : text // ignore: cast_nullable_to_non_nullable
               as String,
-      message: null == message
-          ? _value.message
-          : message // ignore: cast_nullable_to_non_nullable
-              as String,
-      timestamp: null == timestamp
-          ? _value.timestamp
-          : timestamp // ignore: cast_nullable_to_non_nullable
+      createdAt: null == createdAt
+          ? _value.createdAt
+          : createdAt // ignore: cast_nullable_to_non_nullable
               as DateTime,
-      photoUrl: freezed == photoUrl
-          ? _value.photoUrl
-          : photoUrl // ignore: cast_nullable_to_non_nullable
-              as String?,
+      userId: null == userId
+          ? _value.userId
+          : userId // ignore: cast_nullable_to_non_nullable
+              as String,
     ));
   }
 }
@@ -160,29 +139,26 @@ class __$$ChatMessageImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$ChatMessageImpl implements _ChatMessage {
   const _$ChatMessageImpl(
-      {required this.senderId,
-      required this.receiverId,
-      required this.message,
-      required this.timestamp,
-      this.photoUrl});
+      {required this.id,
+      required this.text,
+      required this.createdAt,
+      required this.userId});
 
   factory _$ChatMessageImpl.fromJson(Map<String, dynamic> json) =>
       _$$ChatMessageImplFromJson(json);
 
   @override
-  final String senderId;
+  final String id;
   @override
-  final String receiverId;
+  final String text;
   @override
-  final String message;
+  final DateTime createdAt;
   @override
-  final DateTime timestamp;
-  @override
-  final String? photoUrl;
+  final String userId;
 
   @override
   String toString() {
-    return 'ChatMessage(senderId: $senderId, receiverId: $receiverId, message: $message, timestamp: $timestamp, photoUrl: $photoUrl)';
+    return 'ChatMessage(id: $id, text: $text, createdAt: $createdAt, userId: $userId)';
   }
 
   @override
@@ -190,21 +166,16 @@ class _$ChatMessageImpl implements _ChatMessage {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$ChatMessageImpl &&
-            (identical(other.senderId, senderId) ||
-                other.senderId == senderId) &&
-            (identical(other.receiverId, receiverId) ||
-                other.receiverId == receiverId) &&
-            (identical(other.message, message) || other.message == message) &&
-            (identical(other.timestamp, timestamp) ||
-                other.timestamp == timestamp) &&
-            (identical(other.photoUrl, photoUrl) ||
-                other.photoUrl == photoUrl));
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.text, text) || other.text == text) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.userId, userId) || other.userId == userId));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, senderId, receiverId, message, timestamp, photoUrl);
+  int get hashCode => Object.hash(runtimeType, id, text, createdAt, userId);
 
   /// Create a copy of ChatMessage
   /// with the given fields replaced by the non-null parameter values.
@@ -224,25 +195,22 @@ class _$ChatMessageImpl implements _ChatMessage {
 
 abstract class _ChatMessage implements ChatMessage {
   const factory _ChatMessage(
-      {required final String senderId,
-      required final String receiverId,
-      required final String message,
-      required final DateTime timestamp,
-      final String? photoUrl}) = _$ChatMessageImpl;
+      {required final String id,
+      required final String text,
+      required final DateTime createdAt,
+      required final String userId}) = _$ChatMessageImpl;
 
   factory _ChatMessage.fromJson(Map<String, dynamic> json) =
       _$ChatMessageImpl.fromJson;
 
   @override
-  String get senderId;
+  String get id;
   @override
-  String get receiverId;
+  String get text;
   @override
-  String get message;
+  DateTime get createdAt;
   @override
-  DateTime get timestamp;
-  @override
-  String? get photoUrl;
+  String get userId;
 
   /// Create a copy of ChatMessage
   /// with the given fields replaced by the non-null parameter values.

@@ -6,11 +6,10 @@ part 'chat_message.g.dart';
 @freezed
 class ChatMessage with _$ChatMessage {
   const factory ChatMessage({
-    required String senderId,
-    required String receiverId,
-    required String message,
-    required DateTime timestamp,
-    String? photoUrl,
+    required String id,
+    required String text,
+    required DateTime createdAt,
+    required String userId,
   }) = _ChatMessage;
 
   factory ChatMessage.fromJson(Map<String, dynamic> json) =>

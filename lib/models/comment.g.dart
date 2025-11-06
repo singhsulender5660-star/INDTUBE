@@ -8,25 +8,18 @@ part of 'comment.dart';
 
 _$CommentImpl _$$CommentImplFromJson(Map<String, dynamic> json) =>
     _$CommentImpl(
-      id: json['id'] as String,
       uid: json['uid'] as String,
-      videoId: json['videoId'] as String,
       text: json['text'] as String,
-      timestamp: const TimestampConverter().fromJson(json['timestamp']),
-      parentCommentId: json['parentCommentId'] as String?,
-      replies: (json['replies'] as List<dynamic>?)
-              ?.map((e) => Comment.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          const [],
+      commentId: json['commentId'] as String,
+      datePublished: DateTime.parse(json['datePublished'] as String),
+      likes: (json['likes'] as List<dynamic>).map((e) => e as String).toList(),
     );
 
 Map<String, dynamic> _$$CommentImplToJson(_$CommentImpl instance) =>
     <String, dynamic>{
-      'id': instance.id,
       'uid': instance.uid,
-      'videoId': instance.videoId,
       'text': instance.text,
-      'timestamp': const TimestampConverter().toJson(instance.timestamp),
-      'parentCommentId': instance.parentCommentId,
-      'replies': instance.replies,
+      'commentId': instance.commentId,
+      'datePublished': instance.datePublished.toIso8601String(),
+      'likes': instance.likes,
     };

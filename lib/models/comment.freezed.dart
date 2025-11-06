@@ -20,14 +20,11 @@ Comment _$CommentFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$Comment {
-  String get id => throw _privateConstructorUsedError;
   String get uid => throw _privateConstructorUsedError;
-  String get videoId => throw _privateConstructorUsedError;
   String get text => throw _privateConstructorUsedError;
-  @TimestampConverter()
-  Timestamp get timestamp => throw _privateConstructorUsedError;
-  String? get parentCommentId => throw _privateConstructorUsedError;
-  List<Comment> get replies => throw _privateConstructorUsedError;
+  String get commentId => throw _privateConstructorUsedError;
+  DateTime get datePublished => throw _privateConstructorUsedError;
+  List<String> get likes => throw _privateConstructorUsedError;
 
   /// Serializes this Comment to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -44,13 +41,11 @@ abstract class $CommentCopyWith<$Res> {
       _$CommentCopyWithImpl<$Res, Comment>;
   @useResult
   $Res call(
-      {String id,
-      String uid,
-      String videoId,
+      {String uid,
       String text,
-      @TimestampConverter() Timestamp timestamp,
-      String? parentCommentId,
-      List<Comment> replies});
+      String commentId,
+      DateTime datePublished,
+      List<String> likes});
 }
 
 /// @nodoc
@@ -68,43 +63,33 @@ class _$CommentCopyWithImpl<$Res, $Val extends Comment>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? id = null,
     Object? uid = null,
-    Object? videoId = null,
     Object? text = null,
-    Object? timestamp = null,
-    Object? parentCommentId = freezed,
-    Object? replies = null,
+    Object? commentId = null,
+    Object? datePublished = null,
+    Object? likes = null,
   }) {
     return _then(_value.copyWith(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as String,
       uid: null == uid
           ? _value.uid
           : uid // ignore: cast_nullable_to_non_nullable
-              as String,
-      videoId: null == videoId
-          ? _value.videoId
-          : videoId // ignore: cast_nullable_to_non_nullable
               as String,
       text: null == text
           ? _value.text
           : text // ignore: cast_nullable_to_non_nullable
               as String,
-      timestamp: null == timestamp
-          ? _value.timestamp
-          : timestamp // ignore: cast_nullable_to_non_nullable
-              as Timestamp,
-      parentCommentId: freezed == parentCommentId
-          ? _value.parentCommentId
-          : parentCommentId // ignore: cast_nullable_to_non_nullable
-              as String?,
-      replies: null == replies
-          ? _value.replies
-          : replies // ignore: cast_nullable_to_non_nullable
-              as List<Comment>,
+      commentId: null == commentId
+          ? _value.commentId
+          : commentId // ignore: cast_nullable_to_non_nullable
+              as String,
+      datePublished: null == datePublished
+          ? _value.datePublished
+          : datePublished // ignore: cast_nullable_to_non_nullable
+              as DateTime,
+      likes: null == likes
+          ? _value.likes
+          : likes // ignore: cast_nullable_to_non_nullable
+              as List<String>,
     ) as $Val);
   }
 }
@@ -117,13 +102,11 @@ abstract class _$$CommentImplCopyWith<$Res> implements $CommentCopyWith<$Res> {
   @override
   @useResult
   $Res call(
-      {String id,
-      String uid,
-      String videoId,
+      {String uid,
       String text,
-      @TimestampConverter() Timestamp timestamp,
-      String? parentCommentId,
-      List<Comment> replies});
+      String commentId,
+      DateTime datePublished,
+      List<String> likes});
 }
 
 /// @nodoc
@@ -139,43 +122,33 @@ class __$$CommentImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? id = null,
     Object? uid = null,
-    Object? videoId = null,
     Object? text = null,
-    Object? timestamp = null,
-    Object? parentCommentId = freezed,
-    Object? replies = null,
+    Object? commentId = null,
+    Object? datePublished = null,
+    Object? likes = null,
   }) {
     return _then(_$CommentImpl(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as String,
       uid: null == uid
           ? _value.uid
           : uid // ignore: cast_nullable_to_non_nullable
-              as String,
-      videoId: null == videoId
-          ? _value.videoId
-          : videoId // ignore: cast_nullable_to_non_nullable
               as String,
       text: null == text
           ? _value.text
           : text // ignore: cast_nullable_to_non_nullable
               as String,
-      timestamp: null == timestamp
-          ? _value.timestamp
-          : timestamp // ignore: cast_nullable_to_non_nullable
-              as Timestamp,
-      parentCommentId: freezed == parentCommentId
-          ? _value.parentCommentId
-          : parentCommentId // ignore: cast_nullable_to_non_nullable
-              as String?,
-      replies: null == replies
-          ? _value._replies
-          : replies // ignore: cast_nullable_to_non_nullable
-              as List<Comment>,
+      commentId: null == commentId
+          ? _value.commentId
+          : commentId // ignore: cast_nullable_to_non_nullable
+              as String,
+      datePublished: null == datePublished
+          ? _value.datePublished
+          : datePublished // ignore: cast_nullable_to_non_nullable
+              as DateTime,
+      likes: null == likes
+          ? _value._likes
+          : likes // ignore: cast_nullable_to_non_nullable
+              as List<String>,
     ));
   }
 }
@@ -184,43 +157,35 @@ class __$$CommentImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$CommentImpl implements _Comment {
   const _$CommentImpl(
-      {required this.id,
-      required this.uid,
-      required this.videoId,
+      {required this.uid,
       required this.text,
-      @TimestampConverter() required this.timestamp,
-      this.parentCommentId,
-      final List<Comment> replies = const []})
-      : _replies = replies;
+      required this.commentId,
+      required this.datePublished,
+      required final List<String> likes})
+      : _likes = likes;
 
   factory _$CommentImpl.fromJson(Map<String, dynamic> json) =>
       _$$CommentImplFromJson(json);
 
   @override
-  final String id;
-  @override
   final String uid;
-  @override
-  final String videoId;
   @override
   final String text;
   @override
-  @TimestampConverter()
-  final Timestamp timestamp;
+  final String commentId;
   @override
-  final String? parentCommentId;
-  final List<Comment> _replies;
+  final DateTime datePublished;
+  final List<String> _likes;
   @override
-  @JsonKey()
-  List<Comment> get replies {
-    if (_replies is EqualUnmodifiableListView) return _replies;
+  List<String> get likes {
+    if (_likes is EqualUnmodifiableListView) return _likes;
     // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_replies);
+    return EqualUnmodifiableListView(_likes);
   }
 
   @override
   String toString() {
-    return 'Comment(id: $id, uid: $uid, videoId: $videoId, text: $text, timestamp: $timestamp, parentCommentId: $parentCommentId, replies: $replies)';
+    return 'Comment(uid: $uid, text: $text, commentId: $commentId, datePublished: $datePublished, likes: $likes)';
   }
 
   @override
@@ -228,28 +193,19 @@ class _$CommentImpl implements _Comment {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$CommentImpl &&
-            (identical(other.id, id) || other.id == id) &&
             (identical(other.uid, uid) || other.uid == uid) &&
-            (identical(other.videoId, videoId) || other.videoId == videoId) &&
             (identical(other.text, text) || other.text == text) &&
-            (identical(other.timestamp, timestamp) ||
-                other.timestamp == timestamp) &&
-            (identical(other.parentCommentId, parentCommentId) ||
-                other.parentCommentId == parentCommentId) &&
-            const DeepCollectionEquality().equals(other._replies, _replies));
+            (identical(other.commentId, commentId) ||
+                other.commentId == commentId) &&
+            (identical(other.datePublished, datePublished) ||
+                other.datePublished == datePublished) &&
+            const DeepCollectionEquality().equals(other._likes, _likes));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      id,
-      uid,
-      videoId,
-      text,
-      timestamp,
-      parentCommentId,
-      const DeepCollectionEquality().hash(_replies));
+  int get hashCode => Object.hash(runtimeType, uid, text, commentId,
+      datePublished, const DeepCollectionEquality().hash(_likes));
 
   /// Create a copy of Comment
   /// with the given fields replaced by the non-null parameter values.
@@ -269,31 +225,24 @@ class _$CommentImpl implements _Comment {
 
 abstract class _Comment implements Comment {
   const factory _Comment(
-      {required final String id,
-      required final String uid,
-      required final String videoId,
+      {required final String uid,
       required final String text,
-      @TimestampConverter() required final Timestamp timestamp,
-      final String? parentCommentId,
-      final List<Comment> replies}) = _$CommentImpl;
+      required final String commentId,
+      required final DateTime datePublished,
+      required final List<String> likes}) = _$CommentImpl;
 
   factory _Comment.fromJson(Map<String, dynamic> json) = _$CommentImpl.fromJson;
 
   @override
-  String get id;
-  @override
   String get uid;
-  @override
-  String get videoId;
   @override
   String get text;
   @override
-  @TimestampConverter()
-  Timestamp get timestamp;
+  String get commentId;
   @override
-  String? get parentCommentId;
+  DateTime get datePublished;
   @override
-  List<Comment> get replies;
+  List<String> get likes;
 
   /// Create a copy of Comment
   /// with the given fields replaced by the non-null parameter values.

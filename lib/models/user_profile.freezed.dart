@@ -21,9 +21,11 @@ UserProfile _$UserProfileFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$UserProfile {
   String get uid => throw _privateConstructorUsedError;
+  String? get email => throw _privateConstructorUsedError;
   String? get name => throw _privateConstructorUsedError;
-  String? get bio => throw _privateConstructorUsedError;
   String? get photoUrl => throw _privateConstructorUsedError;
+  String? get username => throw _privateConstructorUsedError;
+  String? get bio => throw _privateConstructorUsedError;
   List<String> get followers => throw _privateConstructorUsedError;
   List<String> get following => throw _privateConstructorUsedError;
 
@@ -45,9 +47,11 @@ abstract class $UserProfileCopyWith<$Res> {
   @useResult
   $Res call(
       {String uid,
+      String? email,
       String? name,
-      String? bio,
       String? photoUrl,
+      String? username,
+      String? bio,
       List<String> followers,
       List<String> following});
 }
@@ -68,9 +72,11 @@ class _$UserProfileCopyWithImpl<$Res, $Val extends UserProfile>
   @override
   $Res call({
     Object? uid = null,
+    Object? email = freezed,
     Object? name = freezed,
-    Object? bio = freezed,
     Object? photoUrl = freezed,
+    Object? username = freezed,
+    Object? bio = freezed,
     Object? followers = null,
     Object? following = null,
   }) {
@@ -79,17 +85,25 @@ class _$UserProfileCopyWithImpl<$Res, $Val extends UserProfile>
           ? _value.uid
           : uid // ignore: cast_nullable_to_non_nullable
               as String,
+      email: freezed == email
+          ? _value.email
+          : email // ignore: cast_nullable_to_non_nullable
+              as String?,
       name: freezed == name
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
               as String?,
-      bio: freezed == bio
-          ? _value.bio
-          : bio // ignore: cast_nullable_to_non_nullable
-              as String?,
       photoUrl: freezed == photoUrl
           ? _value.photoUrl
           : photoUrl // ignore: cast_nullable_to_non_nullable
+              as String?,
+      username: freezed == username
+          ? _value.username
+          : username // ignore: cast_nullable_to_non_nullable
+              as String?,
+      bio: freezed == bio
+          ? _value.bio
+          : bio // ignore: cast_nullable_to_non_nullable
               as String?,
       followers: null == followers
           ? _value.followers
@@ -113,9 +127,11 @@ abstract class _$$UserProfileImplCopyWith<$Res>
   @useResult
   $Res call(
       {String uid,
+      String? email,
       String? name,
-      String? bio,
       String? photoUrl,
+      String? username,
+      String? bio,
       List<String> followers,
       List<String> following});
 }
@@ -134,9 +150,11 @@ class __$$UserProfileImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? uid = null,
+    Object? email = freezed,
     Object? name = freezed,
-    Object? bio = freezed,
     Object? photoUrl = freezed,
+    Object? username = freezed,
+    Object? bio = freezed,
     Object? followers = null,
     Object? following = null,
   }) {
@@ -145,17 +163,25 @@ class __$$UserProfileImplCopyWithImpl<$Res>
           ? _value.uid
           : uid // ignore: cast_nullable_to_non_nullable
               as String,
+      email: freezed == email
+          ? _value.email
+          : email // ignore: cast_nullable_to_non_nullable
+              as String?,
       name: freezed == name
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
               as String?,
-      bio: freezed == bio
-          ? _value.bio
-          : bio // ignore: cast_nullable_to_non_nullable
-              as String?,
       photoUrl: freezed == photoUrl
           ? _value.photoUrl
           : photoUrl // ignore: cast_nullable_to_non_nullable
+              as String?,
+      username: freezed == username
+          ? _value.username
+          : username // ignore: cast_nullable_to_non_nullable
+              as String?,
+      bio: freezed == bio
+          ? _value.bio
+          : bio // ignore: cast_nullable_to_non_nullable
               as String?,
       followers: null == followers
           ? _value._followers
@@ -174,9 +200,11 @@ class __$$UserProfileImplCopyWithImpl<$Res>
 class _$UserProfileImpl implements _UserProfile {
   const _$UserProfileImpl(
       {required this.uid,
+      this.email,
       this.name,
-      this.bio,
       this.photoUrl,
+      this.username,
+      this.bio,
       final List<String> followers = const [],
       final List<String> following = const []})
       : _followers = followers,
@@ -188,11 +216,15 @@ class _$UserProfileImpl implements _UserProfile {
   @override
   final String uid;
   @override
+  final String? email;
+  @override
   final String? name;
   @override
-  final String? bio;
-  @override
   final String? photoUrl;
+  @override
+  final String? username;
+  @override
+  final String? bio;
   final List<String> _followers;
   @override
   @JsonKey()
@@ -213,7 +245,7 @@ class _$UserProfileImpl implements _UserProfile {
 
   @override
   String toString() {
-    return 'UserProfile(uid: $uid, name: $name, bio: $bio, photoUrl: $photoUrl, followers: $followers, following: $following)';
+    return 'UserProfile(uid: $uid, email: $email, name: $name, photoUrl: $photoUrl, username: $username, bio: $bio, followers: $followers, following: $following)';
   }
 
   @override
@@ -222,10 +254,13 @@ class _$UserProfileImpl implements _UserProfile {
         (other.runtimeType == runtimeType &&
             other is _$UserProfileImpl &&
             (identical(other.uid, uid) || other.uid == uid) &&
+            (identical(other.email, email) || other.email == email) &&
             (identical(other.name, name) || other.name == name) &&
-            (identical(other.bio, bio) || other.bio == bio) &&
             (identical(other.photoUrl, photoUrl) ||
                 other.photoUrl == photoUrl) &&
+            (identical(other.username, username) ||
+                other.username == username) &&
+            (identical(other.bio, bio) || other.bio == bio) &&
             const DeepCollectionEquality()
                 .equals(other._followers, _followers) &&
             const DeepCollectionEquality()
@@ -237,9 +272,11 @@ class _$UserProfileImpl implements _UserProfile {
   int get hashCode => Object.hash(
       runtimeType,
       uid,
+      email,
       name,
-      bio,
       photoUrl,
+      username,
+      bio,
       const DeepCollectionEquality().hash(_followers),
       const DeepCollectionEquality().hash(_following));
 
@@ -262,9 +299,11 @@ class _$UserProfileImpl implements _UserProfile {
 abstract class _UserProfile implements UserProfile {
   const factory _UserProfile(
       {required final String uid,
+      final String? email,
       final String? name,
-      final String? bio,
       final String? photoUrl,
+      final String? username,
+      final String? bio,
       final List<String> followers,
       final List<String> following}) = _$UserProfileImpl;
 
@@ -274,11 +313,15 @@ abstract class _UserProfile implements UserProfile {
   @override
   String get uid;
   @override
+  String? get email;
+  @override
   String? get name;
   @override
-  String? get bio;
-  @override
   String? get photoUrl;
+  @override
+  String? get username;
+  @override
+  String? get bio;
   @override
   List<String> get followers;
   @override
